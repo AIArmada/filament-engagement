@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace AIArmada\FilamentEngagement\Features\Interactions;
 
-use AIArmada\FilamentEngagement\Platform\FeatureModule as FeatureModuleContract;
-use Illuminate\Contracts\Foundation\Application;
+use AIArmada\FilamentEngagement\Contracts\AdminPanelContribution;
+use Illuminate\Support\ServiceProvider;
 
-final class FeatureModule implements FeatureModuleContract
+final class FeatureServiceProvider extends ServiceProvider
 {
-    public function register(Application $app): void
+    public function register(): void
     {
+        $app = $this->app;
+        $this->app->tag(Extensions\AdminPanelContribution::class, AdminPanelContribution::class);
+
         $app->bind(Api\BookmarkResourceAccess::class, Queries\BookmarkResourceAuthorization::class);
         $app->bind(Api\FollowResourceAccess::class, Queries\FollowResourceAuthorization::class);
         $app->bind(Api\ResponseResourceAccess::class, Queries\ResponseResourceAuthorization::class);
     }
-
-    public function boot(Application $app): void {}
 }
